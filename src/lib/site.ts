@@ -10,7 +10,9 @@ export const site = {
   phone: "+7 (700) 000-00-00",
   phoneRaw: "+77000000000",
   whatsapp: "77000000000",
-  email: "info@goldenprint.kz",
+  email: "a.zhum20@gmail.com",
+  /** Куда приходят заказы с сайта (через FormSubmit.co, бесплатно) */
+  orderEmail: "a.zhum20@gmail.com",
   instagram: "https://instagram.com/goldenprint.semey",
   address: "г. Семей, ул. Абая, 1",
   hours: "Пн–Сб 9:00–19:00, заказы онлайн 24/7",

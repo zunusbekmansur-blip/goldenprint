@@ -1,7 +1,9 @@
-# Публикация на GitHub Pages (резервный хостинг). Включите: Settings → Pages → Source: GitHub Actions.
+# Публикация на GitHub Pages при каждом изменении в main. Settings → Pages → Source: GitHub Actions.
 # Примечание: на GitHub Pages нет приёма форм Netlify — заявки уходят в Supabase (если подключён) или в WhatsApp.
 name: Deploy to GitHub Pages
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read

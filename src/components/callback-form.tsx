@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Button } from "./ui/button";
 import { inputClass } from "./ui/field";
 import { getSupabase } from "@/lib/supabase";
-import { basePath } from "@/lib/utils";
+import { site } from "@/lib/site";
 
 export function CallbackForm() {
   const [state, setState] = useState<"idle" | "sending" | "ok" | "error">("idle");
@@ -26,11 +26,10 @@ export function CallbackForm() {
         const { error } = await sb.from("orders").insert({ name, phone, service: "Обратный звонок", delivery: "pickup" });
         if (error) throw error;
       } else {
-        fd.set("form-name", "callback");
-        const res = await fetch(`${basePath}/__forms.html`, {
+        const res = await fetch(`https://formsubmit.co/ajax/${site.orderEmail}`, {
           method: "POST",
-          headers: { "Content-Type": "application/x-www-form-urlencoded" },
-          body: new URLSearchParams(fd as unknown as Record<string, string>).toString(),
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ _subject: "GoldenPrint: обратный звонок", _template: "table", _captcha: "false", Имя: name, Телефон: phone }),
         });
         if (!res.ok) throw new Error();
       }

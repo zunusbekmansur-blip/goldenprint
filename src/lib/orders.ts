@@ -1,8 +1,9 @@
 import type { OrderValues } from "./order-schema";
 import { getSupabase } from "./supabase";
 import { basePath } from "./utils";
+import { site } from "./site";
 
-export type SubmitResult = { ok: boolean; channel: "supabase" | "netlify" | "none"; id?: string };
+export type SubmitResult = { ok: boolean; channel: "supabase" | "netlify" | "email" | "none"; id?: string };
 
 const MAX_FILE = 8 * 1024 * 1024;
 
@@ -42,11 +43,41 @@ export async function submitOrder(values: OrderValues, file?: File | null): Prom
     return { ok: true, channel: "supabase", id: data?.id };
   }
 
-  const body = new FormData();
-  body.append("form-name", "order");
-  Object.entries(values).forEach(([k, v]) => body.append(k, String(v ?? "")));
-  if (file) body.append("file", file);
-  const res = await fetch(`${basePath}/__forms.html`, { method: "POST", body });
-  if (!res.ok) return { ok: false, channel: "none" };
-  return { ok: true, channel: "netlify" };
+  // Письмо на почту владельца через FormSubmit.co (работает на любом хостинге)
+  const mail = new FormData();
+  mail.append("_subject", `Новый заказ GoldenPrint: ${values.service}`);
+  mail.append("_template", "table");
+  mail.append("_captcha", "false");
+  if (values.email) mail.append("_replyto", values.email);
+  const labels: Record<string, string> = {
+    name: "Имя", phone: "Телефон", email: "E-mail", company: "Компания", service: "Услуга",
+    quantity: "Тираж", details: "Комментарий", estimate: "Оценка калькулятора", delivery: "Получение",
+  };
+  Object.entries(labels).forEach(([k, l]) => {
+    let v = String(values[k as keyof OrderValues] ?? "");
+    if (k === "delivery") v = v === "delivery" ? "Доставка" : "Самовывоз";
+    mail.append(l, v || "—");
+  });
+  if (file) mail.append("attachment", file);
+  const mailOk = await fetch(`https://formsubmit.co/ajax/${site.orderEmail}`, {
+    method: "POST",
+    headers: { Accept: "application/json" },
+    body: mail,
+  })
+    .then((r) => r.ok)
+    .catch(() => false);
+
+  // Дополнительно — Netlify Forms (если сайт размещён на Netlify)
+  let netlifyOk = false;
+  if (typeof window !== "undefined" && window.location.hostname.endsWith("netlify.app")) {
+    const body = new FormData();
+    body.append("form-name", "order");
+    Object.entries(values).forEach(([k, v]) => body.append(k, String(v ?? "")));
+    if (file) body.append("file", file);
+    netlifyOk = await fetch(`${basePath}/__forms.html`, { method: "POST", body })
+      .then((r) => r.ok)
+      .catch(() => false);
+  }
+  if (!mailOk && !netlifyOk) return { ok: false, channel: "none" };
+  return { ok: true, channel: netlifyOk ? "netlify" : "email" };
 }
