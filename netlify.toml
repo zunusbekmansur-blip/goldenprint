@@ -4,7 +4,7 @@
 
 [build.environment]
   NODE_VERSION = "22"
-  NEXT_PUBLIC_SITE_URL = "https://goldenprint.netlify.app"
+  NEXT_PUBLIC_SITE_URL = "https://goldenprint-semey.netlify.app"
 
 [[headers]]
   for = "/*"

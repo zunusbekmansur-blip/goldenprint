@@ -6,7 +6,7 @@ export const site = {
   country: "Казахстан",
   description:
     "GoldenPrint — полиграфический центр в Семее: визитки, листовки, баннеры, наклейки, печать на одежде и сувенирах. Онлайн-калькулятор, конструктор макетов и приём заказов 24/7.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://goldenprint.netlify.app",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://goldenprint-semey.netlify.app",
   phone: "+7 (700) 000-00-00",
   phoneRaw: "+77000000000",
   whatsapp: "77000000000",

@@ -60,6 +60,6 @@ SEO: метатеги на каждой странице, `sitemap.xml`, `robots
 
 ## Хостинг
 
-- **Netlify** (рекомендуется): *Add new site → Import from GitHub → goldenprint*. Настройки берутся из `netlify.toml`. Имя сайта: *Site configuration → Change site name → goldenprint* → https://goldenprint.netlify.app
+- **Netlify** (рекомендуется): *Add new site → Import from GitHub → goldenprint*. Настройки берутся из `netlify.toml`. Имя сайта: *Site configuration → Change site name → goldenprint* → https://goldenprint-semey.netlify.app
 - **GitHub Pages** (резерв): репозиторий должен быть публичным; *Settings → Pages → Source: GitHub Actions*, затем *Actions → Deploy to GitHub Pages → Run workflow*.
 - **Свой домен** (например goldenprint.kz): Netlify → *Domain management → Add domain*.
