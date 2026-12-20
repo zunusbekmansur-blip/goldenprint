@@ -43,6 +43,18 @@ export async function submitOrder(values: OrderValues, file?: File | null): Prom
     return { ok: true, channel: "supabase", id: data?.id };
   }
 
+  const onNetlify = typeof window !== "undefined" && window.location.hostname.endsWith("netlify.app");
+  if (onNetlify) {
+    const body = new FormData();
+    body.append("form-name", "order");
+    Object.entries(values).forEach(([k, v]) => body.append(k, String(v ?? "")));
+    if (file) body.append("file", file);
+    const ok = await fetch(`${basePath}/__forms.html`, { method: "POST", body })
+      .then((r) => r.ok)
+      .catch(() => false);
+    if (ok) return { ok: true, channel: "netlify" };
+  }
+
   // Письмо на почту владельца через FormSubmit.co (работает на любом хостинге)
   const mail = new FormData();
   mail.append("_subject", `Новый заказ GoldenPrint: ${values.service}`);
@@ -63,21 +75,11 @@ export async function submitOrder(values: OrderValues, file?: File | null): Prom
     method: "POST",
     headers: { Accept: "application/json" },
     body: mail,
+    signal: AbortSignal.timeout(15000),
   })
     .then((r) => r.ok)
     .catch(() => false);
 
-  // Дополнительно — Netlify Forms (если сайт размещён на Netlify)
-  let netlifyOk = false;
-  if (typeof window !== "undefined" && window.location.hostname.endsWith("netlify.app")) {
-    const body = new FormData();
-    body.append("form-name", "order");
-    Object.entries(values).forEach(([k, v]) => body.append(k, String(v ?? "")));
-    if (file) body.append("file", file);
-    netlifyOk = await fetch(`${basePath}/__forms.html`, { method: "POST", body })
-      .then((r) => r.ok)
-      .catch(() => false);
-  }
-  if (!mailOk && !netlifyOk) return { ok: false, channel: "none" };
-  return { ok: true, channel: netlifyOk ? "netlify" : "email" };
+  if (!mailOk) return { ok: false, channel: "none" };
+  return { ok: true, channel: "email" };
 }

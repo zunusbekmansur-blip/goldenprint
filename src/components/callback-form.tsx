@@ -30,6 +30,7 @@ export function CallbackForm() {
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
           body: JSON.stringify({ _subject: "GoldenPrint: обратный звонок", _template: "table", _captcha: "false", Имя: name, Телефон: phone }),
+          signal: AbortSignal.timeout(15000),
         });
         if (!res.ok) throw new Error();
       }

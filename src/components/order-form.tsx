@@ -9,7 +9,7 @@ import { CheckCircle2, FileUp, MessageCircle } from "lucide-react";
 import { orderSchema, type OrderValues } from "@/lib/order-schema";
 import { submitOrder } from "@/lib/orders";
 import { services } from "@/lib/services";
-import { whatsappLink } from "@/lib/site";
+import { site, whatsappLink } from "@/lib/site";
 import { Button, ButtonLink } from "./ui/button";
 import { Field, inputClass } from "./ui/field";
 
@@ -31,6 +31,7 @@ export function OrderForm() {
   const [file, setFile] = useState<File | null>(() => (preview ? dataUrlToFile(preview, "maket-konstruktor.png") : null));
   const [done, setDone] = useState<null | { id?: string; text: string }>(null);
   const [error, setError] = useState<string | null>(null);
+  const [fallback, setFallback] = useState<string | null>(null);
 
   const {
     register,
@@ -65,9 +66,7 @@ export function OrderForm() {
       setDone({ id: r.id, text });
     } catch (e) {
       setError((e as Error).message || "Ошибка отправки");
-      setDone(null);
-      // запасной канал — WhatsApp
-      window.open(whatsappLink(text), "_blank", "noopener");
+      setFallback(text);
     }
   }
 
@@ -152,7 +151,17 @@ export function OrderForm() {
             <p className="text-2xl font-extrabold text-gold">{estimate}</p>
           </div>
         )}
-        {error && <p className="rounded-xl bg-red-500/15 p-3 text-sm text-red-200">{error} Мы открыли WhatsApp с вашим заказом.</p>}
+        {error && (
+          <div className="space-y-2 rounded-xl bg-red-500/15 p-3 text-sm text-red-200">
+            <p>{error} Отправьте заказ одним нажатием:</p>
+            {fallback && (
+              <div className="grid gap-2">
+                <a href={whatsappLink(fallback)} target="_blank" rel="noopener noreferrer" className="rounded-full bg-[#25D366] px-4 py-2 text-center font-semibold text-white">В WhatsApp</a>
+                <a href={`mailto:${site.orderEmail}?subject=${encodeURIComponent("Заказ GoldenPrint")}&body=${encodeURIComponent(fallback)}`} className="rounded-full bg-white px-4 py-2 text-center font-semibold text-ink">На почту</a>
+              </div>
+            )}
+          </div>
+        )}
         <Button type="submit" size="lg" className="w-full" disabled={isSubmitting}>
           {isSubmitting ? "Отправляем…" : "Отправить заказ"}
         </Button>
