@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Camera, Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { PageHero } from "@/components/page-hero";
 import { CallbackForm } from "@/components/callback-form";
+import { WorkImage } from "@/components/work-image";
 import { site, whatsappLink } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -19,7 +20,7 @@ export default function Page() {
         <div className="mx-auto grid max-w-7xl gap-6 px-4 md:px-6 lg:grid-cols-2">
           <div className="space-y-4 rounded-3xl bg-white p-8">
             {[
-              { icon: MapPin, t: "Адрес", v: site.address },
+              { icon: MapPin, t: "Адрес", v: `${site.address} (${site.landmark})` },
               { icon: Phone, t: "Телефон", v: site.phone, href: `tel:${site.phoneRaw}` },
               { icon: MessageCircle, t: "WhatsApp", v: "Написать сообщение", href: whatsappLink("Здравствуйте!") },
               { icon: Mail, t: "E-mail", v: site.email, href: `mailto:${site.email}` },
@@ -45,6 +46,12 @@ export default function Page() {
             loading="lazy"
             src={`https://www.google.com/maps?q=${mapQuery}&output=embed`}
           />
+        </div>
+        <div className="mx-auto mt-6 max-w-7xl px-4 md:px-6">
+          <figure className="overflow-hidden rounded-3xl bg-white">
+            <WorkImage photo="vitrina.jpg" kind="" alt="Вход в GoldenPrint на ул. Шакарима, 75/4" className="aspect-[16/9] md:aspect-[21/9]" />
+            <figcaption className="p-5 text-sm text-black/60">Так выглядит наш вход: {site.address}, {site.landmark}.</figcaption>
+          </figure>
         </div>
         <div className="mx-auto mt-6 max-w-7xl px-4 md:px-6">
           <div className="rounded-3xl bg-ink p-8 text-white">

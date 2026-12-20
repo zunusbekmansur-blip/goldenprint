@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Check, Calculator, Upload } from "lucide-react";
 import { PageHero } from "@/components/page-hero";
 import { ProductArt } from "@/components/product-art";
+import { WorkImage } from "@/components/work-image";
 import { ButtonLink } from "@/components/ui/button";
 import { getService, services } from "@/lib/services";
 import { formatKzt } from "@/lib/utils";
@@ -34,8 +35,12 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       <PageHero title={s.title} text={s.short} crumbs={[{ href: "/uslugi/", label: "Услуги" }, { href: `/uslugi/${s.slug}/`, label: s.title }]} />
       <section className="py-16">
         <div className="mx-auto grid max-w-7xl gap-12 px-4 md:px-6 lg:grid-cols-2">
-          <div className={`rounded-3xl bg-gradient-to-br ${s.gradient} p-8`}>
-            <ProductArt kind={s.slug} className="w-full" />
+          <div className={`overflow-hidden rounded-3xl bg-gradient-to-br ${s.gradient} ${s.photo ? "" : "p-8"}`}>
+            {s.photo ? (
+              <WorkImage photo={s.photo} kind={s.slug} alt={`${s.title} — работа GoldenPrint`} />
+            ) : (
+              <ProductArt kind={s.slug} className="w-full" />
+            )}
           </div>
           <div>
             <p className="text-lg text-black/70">{s.description}</p>

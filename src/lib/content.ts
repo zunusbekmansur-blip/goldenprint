@@ -1,12 +1,17 @@
+// Реальные работы GoldenPrint (фото из Instagram @goldenprint_semey)
 export const portfolio = [
-  { title: "Визитки для кофейни «Арома»", kind: "vizitki", tag: "Визитки", text: "Soft-touch ламинация, золотое тиснение, 500 шт." },
-  { title: "Баннер 6×3 м для ТРЦ", kind: "bannery", tag: "Широкоформат", text: "Литой баннер 510 г, люверсы, монтаж." },
-  { title: "Мерч для IT-конференции", kind: "pechat-na-odezhde", tag: "Одежда", text: "120 футболок с DTF-печатью за 2 дня." },
-  { title: "Стикерпак для школы танцев", kind: "nakleyki", tag: "Наклейки", text: "Виниловые стикеры с плоттерной резкой." },
-  { title: "Корпоративные кружки", kind: "suveniry", tag: "Сувениры", text: "80 кружек в подарочной упаковке." },
-  { title: "Каталог мебельной фабрики", kind: "buklety", tag: "Каталоги", text: "А4, 16 страниц, мелованная 200 г." },
-  { title: "Квартальные календари 2027", kind: "kalendari", tag: "Календари", text: "300 шт с логотипом банка." },
-  { title: "Листовки для открытия салона", kind: "listovki", tag: "Листовки", text: "А5, 5000 шт, двусторонние." },
+  { title: "Визитки GoldenPrint", image: "vizitki.jpg", kind: "vizitki", tag: "Визитки", text: "Плотные визитки с полноцветной печатью на тёмном фоне." },
+  { title: "DTF-печать на плёнке", image: "dtf.jpg", kind: "pechat-na-odezhde", tag: "Печать на одежде", text: "Яркие принты для футболок, худи и кепок на собственном DTF-принтере." },
+  { title: "Футболка «40 жыл»", image: "futbolka.jpg", kind: "pechat-na-odezhde", tag: "Печать на одежде", text: "Юбилейные футболки с надписью для встречи выпускников." },
+  { title: "Кружки для школы Jas Abay", image: "kruzhki.jpg", kind: "suveniry", tag: "Кружки", text: "Именные кружки-подарки выпускникам с логотипом школы." },
+  { title: "Блокноты TAU Foundation", image: "bloknoty.jpg", kind: "buklety", tag: "Блокноты", text: "Фирменные блокноты на пружине с брендированной обложкой." },
+  { title: "Блокноты 3D Scan", image: "bloknoty-3d.jpg", kind: "buklety", tag: "Блокноты", text: "Корпоративные блокноты для диагностического центра." },
+  { title: "Наклейки D&R Auto", image: "nakleyki.jpg", kind: "nakleyki", tag: "Наклейки", text: "Рекламные наклейки с контактами для автомагазина." },
+  { title: "Флаеры для автобизнеса", image: "listovki.jpg", kind: "listovki", tag: "Листовки", text: "Большой тираж двусторонних флаеров с QR-кодами." },
+  { title: "Подарочные сертификаты", image: "sertifikaty.jpg", kind: "vizitki", tag: "Сертификаты", text: "Сертификаты и карты для салона красоты." },
+  { title: "Ленты выпускников", image: "lenty.jpg", kind: "suveniry", tag: "Ленты", text: "Атласные ленты с золотой и серебряной печатью." },
+  { title: "Бейджи для юбилея школы", image: "beydzhi.jpg", kind: "vizitki", tag: "Бейджи", text: "Бейджи с лентами для встречи выпускников." },
+  { title: "Переплёт дипломных работ", image: "diplom.jpg", kind: "buklety", tag: "Переплёт", text: "Твёрдый переплёт с тиснением на казахском и русском." },
 ];
 
 export type DesignTemplate = {

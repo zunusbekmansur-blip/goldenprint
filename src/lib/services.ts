@@ -26,11 +26,14 @@ export type Service = {
   days: string;
   features: string[];
   gradient: string;
+  /** Фото реальной работы из /public/portfolio */
+  photo?: string;
 };
 
 export const services: Service[] = [
   {
     slug: "vizitki",
+    photo: "vizitki.jpg",
     title: "Визитки",
     short: "Классические, премиум, с тиснением и ламинацией",
     description:
@@ -57,6 +60,7 @@ export const services: Service[] = [
   },
   {
     slug: "listovki",
+    photo: "listovki.jpg",
     title: "Листовки и флаеры",
     short: "Рекламные листовки А6–А4 для акций и раздачи",
     description:
@@ -84,8 +88,9 @@ export const services: Service[] = [
   },
   {
     slug: "buklety",
-    title: "Буклеты и каталоги",
-    short: "С фальцовкой, на скобе, с твёрдой обложкой",
+    photo: "bloknoty-3d.jpg",
+    title: "Буклеты, блокноты, каталоги",
+    short: "Буклеты, брошюры, фирменные блокноты на пружине",
     description:
       "Буклеты в 2 и 3 сложения, каталоги и брошюры на скобе. Поможем с вёрсткой и подготовкой макета к печати.",
     icon: "BookOpen",
@@ -109,6 +114,7 @@ export const services: Service[] = [
   },
   {
     slug: "bannery",
+    photo: "vitrina.jpg",
     title: "Баннеры и широкоформат",
     short: "Баннеры, вывески, растяжки, плёнка, холст",
     description:
@@ -131,6 +137,7 @@ export const services: Service[] = [
   },
   {
     slug: "nakleyki",
+    photo: "nakleyki.jpg",
     title: "Наклейки и стикеры",
     short: "Стикеры с плоттерной резкой, этикетки, стикерпаки",
     description:
@@ -157,33 +164,34 @@ export const services: Service[] = [
   },
   {
     slug: "pechat-na-odezhde",
+    photo: "dtf.jpg",
     title: "Печать на одежде",
-    short: "Футболки, худи, кепки — DTF и термоперенос",
+    short: "Футболки с принтом от 3 500 ₸, печать на вашей одежде от 2 000 ₸",
     description:
-      "Печать на футболках, худи, кепках и сумках. Корпоративная форма, мерч, подарки. Яркая стойкая печать DTF.",
+      "DTF-печать на футболках, худи, кепках и сумках: детские и взрослые футболки с принтом, семейные комплекты, корпоративный мерч. Печать от 1 штуки, выдерживает 50+ стирок.",
     icon: "Shirt",
     mode: "units",
     base: 4500,
     unit: "шт",
     minQty: 1,
     sizes: [
-      { id: "a5", label: "Нанесение А5", k: 0.8 },
-      { id: "a4", label: "Нанесение А4", k: 1 },
-      { id: "a3", label: "Нанесение А3", k: 1.3 },
+      { id: "std", label: "Принт до А4", k: 1 },
+      { id: "a3", label: "Большой принт А3", k: 1.3 },
     ],
     materials: [
-      { id: "tee", label: "Футболка хлопок", k: 1 },
-      { id: "polo", label: "Поло", k: 1.5 },
-      { id: "hoodie", label: "Худи", k: 2.4 },
-      { id: "own", label: "Ваше изделие (только печать)", k: 0.45 },
+      { id: "adult", label: "Взрослая футболка с принтом", k: 1 },
+      { id: "kids", label: "Детская футболка с принтом", k: 7 / 9 },
+      { id: "own", label: "Печать на вашей футболке", k: 4 / 9 },
+      { id: "hoodie", label: "Худи с принтом", k: 2.4 },
     ],
     doubleSidedK: 1.5,
     days: "1–3 дня",
-    features: ["От 1 шт", "DTF-печать", "Корпоративный мерч"],
+    features: ["От 1 шт", "DTF-печать", "Выдерживает 50+ стирок", "Семейный комплект (3 футболки) — 12 900 ₸"],
     gradient: "from-[#242424] via-[#111111] to-[#242424]",
   },
   {
     slug: "suveniry",
+    photo: "kruzhki.jpg",
     title: "Кружки и сувениры",
     short: "Кружки, ручки, блокноты, магниты с логотипом",
     description:
@@ -206,7 +214,8 @@ export const services: Service[] = [
   },
   {
     slug: "kalendari",
-    title: "Календари",
+    photo: "bloknoty.jpg",
+    title: "Календари и блокноты",
     short: "Квартальные, настенные, настольные домики",
     description:
       "Календари с вашим логотипом: квартальные трио, перекидные настенные, настольные домики и карманные.",
@@ -272,6 +281,6 @@ export function calculate(input: CalcInput) {
   }
   if (input.urgent) amount *= 1.5;
   if (input.design) amount += 5000;
-  const total = Math.ceil(amount / 10) * 10;
+  const total = Math.ceil(Math.round(amount) / 10) * 10;
   return { total, unitPrice: total / qty, discount };
 }

@@ -14,7 +14,7 @@ import {
 import { ButtonLink } from "@/components/ui/button";
 import { SectionTitle } from "@/components/ui/field";
 import { ServiceCard } from "@/components/service-card";
-import { ProductArt } from "@/components/product-art";
+import { WorkImage } from "@/components/work-image";
 import { DesignPreview } from "@/components/design-preview";
 import { CallbackForm } from "@/components/callback-form";
 import { services } from "@/lib/services";
@@ -64,13 +64,18 @@ export default function Home() {
           </div>
           <div className="relative hidden lg:block">
             <div className="grid grid-cols-2 gap-4">
-              {["vizitki", "pechat-na-odezhde", "nakleyki", "suveniry"].map((k, i) => (
+              {[
+                ["vizitki.jpg", "Визитки GoldenPrint"],
+                ["dtf.jpg", "DTF-печать принта"],
+                ["kruzhki.jpg", "Кружки с печатью"],
+                ["lenty.jpg", "Ленты выпускников"],
+              ].map(([photo, alt], i) => (
                 <div
-                  key={k}
-                  className={`animate-fade-up rounded-3xl border border-white/10 bg-gradient-to-br from-graphite to-ink p-4 ${i % 2 ? "translate-y-8" : ""}`}
+                  key={photo}
+                  className={`animate-fade-up overflow-hidden rounded-3xl border border-white/10 ${i % 2 ? "mt-8" : ""}`}
                   style={{ animationDelay: `${i * 120}ms` }}
                 >
-                  <ProductArt kind={k} className="w-full" />
+                  <WorkImage photo={photo} kind="" alt={alt} />
                 </div>
               ))}
             </div>
@@ -146,11 +151,11 @@ export default function Home() {
       {/* PORTFOLIO */}
       <section className="py-20">
         <div className="mx-auto max-w-7xl px-4 md:px-6">
-          <SectionTitle kicker="Портфолио" title="Наши работы" text="Несколько проектов, которые мы недавно напечатали." />
+          <SectionTitle kicker="Портфолио" title="Наши работы" text="Реальные заказы, которые мы недавно напечатали." />
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {portfolio.slice(0, 4).map((p) => (
               <figure key={p.title} className="overflow-hidden rounded-3xl bg-paper">
-                <ProductArt kind={p.kind} className="aspect-[4/3] w-full bg-gradient-to-br from-graphite to-ink p-4" />
+                <WorkImage photo={p.image} kind={p.kind} alt={p.title} />
                 <figcaption className="p-5">
                   <span className="text-xs font-semibold text-gold">{p.tag}</span>
                   <h3 className="mt-1 font-bold">{p.title}</h3>

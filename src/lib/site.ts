@@ -17,6 +17,7 @@ export const site = {
   instagramHandle: "@goldenprint_semey",
   address: "г. Семей, ул. Шакарима, 75/4",
   streetAddress: "ул. Шакарима, 75/4",
+  landmark: "за остановкой «Восход»",
   hours: "Пн–Сб 9:00–19:00, заказы онлайн 24/7",
 };
 
