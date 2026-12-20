@@ -7,16 +7,17 @@ export const site = {
   description:
     "GoldenPrint — полиграфический центр в Семее: визитки, листовки, баннеры, наклейки, печать на одежде и сувенирах. Онлайн-калькулятор, конструктор макетов и приём заказов 24/7.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://goldenprint-semey.netlify.app",
-  phone: "+7 (700) 000-00-00",
-  phoneRaw: "+77000000000",
-  whatsapp: "77000000000",
+  phone: "+7 (775) 703-76-68",
+  phoneRaw: "+77757037668",
+  whatsapp: "77757037668",
   email: "a.zhum20@gmail.com",
   /** Куда приходят заказы с сайта (через FormSubmit.co, бесплатно) */
   orderEmail: "a.zhum20@gmail.com",
-  instagram: "https://instagram.com/goldenprint.semey",
-  address: "г. Семей, ул. Абая, 1",
+  instagram: "https://instagram.com/goldenprint_semey",
+  instagramHandle: "@goldenprint_semey",
+  address: "г. Семей, ул. Шакарима, 75/4",
+  streetAddress: "ул. Шакарима, 75/4",
   hours: "Пн–Сб 9:00–19:00, заказы онлайн 24/7",
-  geo: { lat: 50.4111, lng: 80.2275 },
 };
 
 export const nav = [

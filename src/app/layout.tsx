@@ -49,13 +49,13 @@ const jsonLd = {
   url: site.url,
   telephone: site.phoneRaw,
   email: site.email,
+  sameAs: [site.instagram],
   address: {
     "@type": "PostalAddress",
-    streetAddress: site.address,
+    streetAddress: site.streetAddress,
     addressLocality: site.city,
     addressCountry: "KZ",
   },
-  geo: { "@type": "GeoCoordinates", latitude: site.geo.lat, longitude: site.geo.lng },
   openingHours: "Mo-Sa 09:00-19:00",
   priceRange: "₸₸",
 };

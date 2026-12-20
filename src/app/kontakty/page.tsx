@@ -11,8 +11,7 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  const { lat, lng } = site.geo;
-  const bbox = `${lng - 0.01},${lat - 0.006},${lng + 0.01},${lat + 0.006}`;
+  const mapQuery = encodeURIComponent(`Семей, ${site.streetAddress}`);
   return (
     <>
       <PageHero title="Контакты" text="Приезжайте, звоните или пишите — поможем с любым заказом." crumbs={[{ href: "/kontakty/", label: "Контакты" }]} />
@@ -24,7 +23,7 @@ export default function Page() {
               { icon: Phone, t: "Телефон", v: site.phone, href: `tel:${site.phoneRaw}` },
               { icon: MessageCircle, t: "WhatsApp", v: "Написать сообщение", href: whatsappLink("Здравствуйте!") },
               { icon: Mail, t: "E-mail", v: site.email, href: `mailto:${site.email}` },
-              { icon: Camera, t: "Instagram", v: "@goldenprint.semey", href: site.instagram },
+              { icon: Camera, t: "Instagram", v: site.instagramHandle, href: site.instagram },
               { icon: Clock, t: "Режим работы", v: site.hours },
             ].map((c) => (
               <div key={c.t} className="flex items-start gap-4 border-b border-black/5 pb-4 last:border-0">
@@ -44,7 +43,7 @@ export default function Page() {
             title="GoldenPrint на карте"
             className="min-h-[420px] w-full rounded-3xl border-0"
             loading="lazy"
-            src={`https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${lat},${lng}`}
+            src={`https://www.google.com/maps?q=${mapQuery}&output=embed`}
           />
         </div>
         <div className="mx-auto mt-6 max-w-7xl px-4 md:px-6">
