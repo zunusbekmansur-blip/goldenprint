@@ -10,6 +10,8 @@ export const site = {
   phone: "+7 (775) 703-76-68",
   phoneRaw: "+77757037668",
   whatsapp: "77757037668",
+  phone2: "+7 (705) 499-13-49",
+  phone2Raw: "+77054991349",
   email: "a.zhum20@gmail.com",
   /** Куда приходят заказы с сайта (через FormSubmit.co, бесплатно) */
   orderEmail: "a.zhum20@gmail.com",

@@ -46,6 +46,7 @@ export function Footer() {
           <ul className="space-y-3 text-sm text-white/70">
             <li className="flex gap-2"><MapPin className="size-4 shrink-0 text-gold" />{site.address}</li>
             <li><a className="flex gap-2 hover:text-gold" href={`tel:${site.phoneRaw}`}><Phone className="size-4 text-gold" />{site.phone}</a></li>
+            <li><a className="flex gap-2 hover:text-gold" href={`tel:${site.phone2Raw}`}><Phone className="size-4 text-gold" />{site.phone2}</a></li>
             <li><a className="flex gap-2 hover:text-gold" href={`mailto:${site.email}`}><Mail className="size-4 text-gold" />{site.email}</a></li>
             <li className="flex gap-2"><Clock className="size-4 shrink-0 text-gold" />{site.hours}</li>
             <li><a className="flex gap-2 hover:text-gold" href={site.instagram} target="_blank" rel="noopener noreferrer"><Camera className="size-4 text-gold" />Instagram</a></li>

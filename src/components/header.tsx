@@ -83,6 +83,9 @@ export function Header() {
             <ButtonLink href={`tel:${site.phoneRaw}`} variant="dark">
               <Phone className="size-4" /> {site.phone}
             </ButtonLink>
+            <ButtonLink href={`tel:${site.phone2Raw}`} variant="dark">
+              <Phone className="size-4" /> {site.phone2}
+            </ButtonLink>
           </div>
         </nav>
       )}

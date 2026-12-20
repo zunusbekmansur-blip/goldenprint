@@ -47,7 +47,7 @@ const jsonLd = {
   slogan: site.slogan,
   description: site.description,
   url: site.url,
-  telephone: site.phoneRaw,
+  telephone: [site.phoneRaw, site.phone2Raw],
   email: site.email,
   sameAs: [site.instagram],
   address: {

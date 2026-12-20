@@ -7,7 +7,7 @@ import { site, whatsappLink } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Контакты и адрес",
-  description: `Адрес полиграфического центра GoldenPrint в Семее: ${site.address}. Телефон ${site.phone}, WhatsApp, e-mail.`,
+  description: `Адрес полиграфического центра GoldenPrint в Семее: ${site.address}. Телефоны ${site.phone}, ${site.phone2}, WhatsApp, e-mail.`,
   alternates: { canonical: "/kontakty/" },
 };
 
@@ -21,7 +21,8 @@ export default function Page() {
           <div className="space-y-4 rounded-3xl bg-white p-8">
             {[
               { icon: MapPin, t: "Адрес", v: `${site.address} (${site.landmark})` },
-              { icon: Phone, t: "Телефон", v: site.phone, href: `tel:${site.phoneRaw}` },
+              { icon: Phone, t: "Телефон и WhatsApp", v: site.phone, href: `tel:${site.phoneRaw}` },
+              { icon: Phone, t: "Второй телефон", v: site.phone2, href: `tel:${site.phone2Raw}` },
               { icon: MessageCircle, t: "WhatsApp", v: "Написать сообщение", href: whatsappLink("Здравствуйте!") },
               { icon: Mail, t: "E-mail", v: site.email, href: `mailto:${site.email}` },
               { icon: Camera, t: "Instagram", v: site.instagramHandle, href: site.instagram },
