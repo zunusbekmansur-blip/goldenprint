@@ -1,0 +1,26 @@
+2:"$Sreact.fragment"
+3:"/goldenprint/_next/static/chunks/0vn4b1anusr1h.js"
+4:"/goldenprint/_next/static/chunks/194dh2_mnvpe0.js"
+5:I[39756,["$3","$4"],"default"]
+6:I[37457,["$3","$4"],"default"]
+b:I[22016,["$3","$4"],""]
+c:I[97367,["$3","$4"],"OutletBoundary"]
+d:"$Sreact.suspense"
+10:"ViewportBoundary"
+11:I[97367,["$3","$4"],"$10"]
+12:"MetadataBoundary"
+13:I[97367,["$3","$4"],"$12"]
+14:I[27201,["$3","$4"],"IconMark"]
+8:X
+8:C
+9:X
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","section",null,{"className":"grid min-h-[60vh] place-items-center bg-paper px-4 text-center","children":["$","div",null,{"children":[["$","p",null,{"className":"text-8xl font-extrabold text-gold","children":"404"}],["$","h1",null,{"className":"mt-4 text-2xl font-bold","children":"Страница не найдена"}],["$","p",null,{"className":"mt-2 text-black/60","children":"Возможно, она переехала. Начните с главной."}],["$","$Lb",null,{"href":"/","className":"inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-all duration-200 disabled:opacity-50 disabled:pointer-events-none cursor-pointer bg-gold text-ink hover:bg-gold-light shadow-[0_8px_24px_-8px_rgba(212,175,55,0.7)] h-11 px-6 text-sm mt-6","children":"На главную"}]]}]}],null,["$","$Lc",null,{"children":["$","$d",null,{"name":"Next.MetadataOutlet","children":"$@e"}]}]]}],"p":"$@f","v":null,"s":"$9"}}]]
+1:[["children",{"s":"/_not-found","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L11",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#111111"}]]}],["$","$L13",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$d",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"GoldenPrint — полиграфия в Семее | Ваши идеи — наша печать"}],["$","meta","1",{"name":"description","content":"GoldenPrint — полиграфический центр в Семее: визитки, листовки, баннеры, наклейки, печать на одежде и сувенирах. Онлайн-калькулятор, конструктор макетов и приём заказов 24/7."}],["$","meta","2",{"name":"keywords","content":"полиграфия Семей,типография Семей,визитки Семей,печать баннеров Семей,наклейки,печать на футболках,GoldenPrint"}],["$","link","3",{"rel":"canonical","href":"https://zunusbekmansur-blip.github.io/goldenprint/"}],["$","meta","4",{"property":"og:title","content":"GoldenPrint — полиграфический центр в Семее"}],["$","meta","5",{"property":"og:description","content":"GoldenPrint — полиграфический центр в Семее: визитки, листовки, баннеры, наклейки, печать на одежде и сувенирах. Онлайн-калькулятор, конструктор макетов и приём заказов 24/7."}],["$","meta","6",{"property":"og:site_name","content":"GoldenPrint"}],["$","meta","7",{"property":"og:locale","content":"ru_KZ"}],["$","meta","8",{"property":"og:type","content":"website"}],["$","meta","9",{"name":"twitter:card","content":"summary"}],["$","meta","10",{"name":"twitter:title","content":"GoldenPrint — полиграфический центр в Семее"}],["$","meta","11",{"name":"twitter:description","content":"GoldenPrint — полиграфический центр в Семее: визитки, листовки, баннеры, наклейки, печать на одежде и сувенирах. Онлайн-калькулятор, конструктор макетов и приём заказов 24/7."}],["$","link","12",{"rel":"icon","href":"/goldenprint/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L14","13",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@15","v":null,"s":"$9"}},"u":"$@16","b":"PIFWRTDKH-2_xrJvtTrOQ"}
+e:null
+16:true
+9:300
+9:C
+7:"$undefined"
+15:"$undefined"
+f:"$undefined"

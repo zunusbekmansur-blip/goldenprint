@@ -1,0 +1,6 @@
+User-Agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /__forms.html
+
+Sitemap: https://zunusbekmansur-blip.github.io/goldenprint/sitemap.xml

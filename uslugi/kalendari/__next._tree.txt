@@ -1,0 +1,8 @@
+:HL["/goldenprint/_next/static/chunks/0r7tnm8uwtx_1.css","style"]
+:HL["/goldenprint/_next/static/media/276a8f4fe816cb6b-s.p.2v2sz4qlut9s1.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/goldenprint/_next/static/media/82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/goldenprint/_next/static/media/ffc7b595a48b6846-s.p.3q9gh2jvntrwt.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":{"n":"slug","t":"d","k":"kalendari","s":[]},"h":131168,"c":"$Q3"}]]
+1:[["children",{"s":"uslugi","h":262208,"c":"$Q2"}]]
+0:{"b":"PIFWRTDKH-2_xrJvtTrOQ","t":{"t":{"s":"","h":262160,"c":"$Q1"}}}
