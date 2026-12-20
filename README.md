@@ -1,36 +1,64 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# GoldenPrint — сайт полиграфического центра (Семей)
 
-## Getting Started
+«Ваши идеи — наша печать».
 
-First, run the development server:
+**Стек:** Next.js (App Router) · React · TypeScript · Tailwind CSS · компоненты в стиле shadcn/ui · Lucide · React Hook Form + Zod · Konva (конструктор) · Supabase (PostgreSQL, Auth, Storage) · Sharp.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Что есть на сайте
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Раздел | Адрес | Что делает |
+|---|---|---|
+| Главная | `/` | Услуги, шаги заказа, дизайны, портфолио, отзывы, FAQ, обратный звонок |
+| Услуги | `/uslugi/`, `/uslugi/<услуга>/` | 8 видов продукции, цены, сроки |
+| Калькулятор | `/kalkulyator/` | Мгновенный расчёт цены, скидки за тираж, срочность, дизайн |
+| Готовые дизайны | `/dizainy/` | Библиотека шаблонов с фильтром → открыть в конструкторе |
+| Конструктор | `/konstruktor/` | Текст, логотип, фигуры, цвета, PNG, «Заказать печать» с макетом |
+| Заказ | `/zakaz/` | Форма с валидацией и загрузкой файла до 8 МБ |
+| Админ-панель | `/admin/` | Вход менеджера, список заказов, статусы, макеты, выгрузка CSV |
+| Контакты | `/kontakty/` | Адрес, карта, WhatsApp, обратный звонок |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+SEO: метатеги на каждой странице, `sitemap.xml`, `robots.txt`, разметка Schema.org (LocalBusiness, FAQ).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Куда приходят заказы
 
-## Learn More
+1. **Netlify Forms** (по умолчанию, бесплатно до 100 заявок в месяц): Netlify → сайт → *Forms*. Включите уведомления на e-mail: *Forms → Form notifications*.
+2. **Supabase** (когда подключите): заказы в базе + админ-панель `/admin/`.
+3. **WhatsApp**: если отправка не удалась, у клиента открывается WhatsApp с готовым текстом заказа.
 
-To learn more about Next.js, take a look at the following resources:
+## Контакты компании
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Все телефоны, адрес, WhatsApp и Instagram в одном файле: `src/lib/site.ts`. Цены и услуги: `src/lib/services.ts`. Портфолио, шаблоны, отзывы, FAQ: `src/lib/content.ts`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Запуск на Windows
 
-## Deploy on Vercel
+1. Установите [Node.js 22 LTS](https://nodejs.org) и [Git](https://git-scm.com).
+2. В PowerShell:
+   ```powershell
+   git clone https://github.com/<ваш-логин>/goldenprint.git
+   cd goldenprint
+   npm install
+   npm run dev
+   ```
+3. Откройте http://localhost:3000
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Сборка: `npm run build` → готовый сайт в папке `out`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Подключение Supabase (база данных и админка)
+
+1. Создайте бесплатный проект на https://supabase.com.
+2. *SQL Editor* → вставьте и выполните `supabase/schema.sql`.
+3. *Authentication → Users → Add user* — создайте менеджера (e-mail и пароль).
+4. В *SQL Editor* сделайте его администратором:
+   ```sql
+   insert into public.admins (user_id) select id from auth.users where email = 'manager@goldenprint.kz';
+   ```
+5. *Project Settings → API* — скопируйте `Project URL` и `anon public key`.
+6. Netlify → *Site configuration → Environment variables*: добавьте `NEXT_PUBLIC_SUPABASE_URL` и `NEXT_PUBLIC_SUPABASE_ANON_KEY`, затем *Deploys → Trigger deploy*.
+
+Безопасность: посетители могут только создавать заказы; читать и менять их могут только администраторы (Row Level Security). Макеты хранятся в приватном бакете.
+
+## Хостинг
+
+- **Netlify** (рекомендуется): *Add new site → Import from GitHub → goldenprint*. Настройки берутся из `netlify.toml`. Имя сайта: *Site configuration → Change site name → goldenprint* → https://goldenprint.netlify.app
+- **GitHub Pages** (резерв): репозиторий должен быть публичным; *Settings → Pages → Source: GitHub Actions*, затем *Actions → Deploy to GitHub Pages → Run workflow*.
+- **Свой домен** (например goldenprint.kz): Netlify → *Domain management → Add domain*.

@@ -1,0 +1,53 @@
+export const portfolio = [
+  { title: "Визитки для кофейни «Арома»", kind: "vizitki", tag: "Визитки", text: "Soft-touch ламинация, золотое тиснение, 500 шт." },
+  { title: "Баннер 6×3 м для ТРЦ", kind: "bannery", tag: "Широкоформат", text: "Литой баннер 510 г, люверсы, монтаж." },
+  { title: "Мерч для IT-конференции", kind: "pechat-na-odezhde", tag: "Одежда", text: "120 футболок с DTF-печатью за 2 дня." },
+  { title: "Стикерпак для школы танцев", kind: "nakleyki", tag: "Наклейки", text: "Виниловые стикеры с плоттерной резкой." },
+  { title: "Корпоративные кружки", kind: "suveniry", tag: "Сувениры", text: "80 кружек в подарочной упаковке." },
+  { title: "Каталог мебельной фабрики", kind: "buklety", tag: "Каталоги", text: "А4, 16 страниц, мелованная 200 г." },
+  { title: "Квартальные календари 2027", kind: "kalendari", tag: "Календари", text: "300 шт с логотипом банка." },
+  { title: "Листовки для открытия салона", kind: "listovki", tag: "Листовки", text: "А5, 5000 шт, двусторонние." },
+];
+
+export type DesignTemplate = {
+  id: string;
+  title: string;
+  category: string;
+  bg: string;
+  fg: string;
+  accent: string;
+  headline: string;
+  sub: string;
+  layout: "center" | "left" | "split";
+};
+
+export const designCategories = ["Все", "Визитки", "Листовки", "Наклейки", "Футболки", "Поздравления"];
+
+export const designs: DesignTemplate[] = [
+  { id: "biz-gold", title: "Золото на чёрном", category: "Визитки", bg: "#111111", fg: "#ffffff", accent: "#D4AF37", headline: "Иван Петров", sub: "Директор · +7 700 000 00 00", layout: "left" },
+  { id: "biz-white", title: "Минимал белый", category: "Визитки", bg: "#ffffff", fg: "#111111", accent: "#D4AF37", headline: "Айгерим Сапарова", sub: "Дизайнер интерьеров", layout: "center" },
+  { id: "biz-split", title: "Две половины", category: "Визитки", bg: "#242424", fg: "#ffffff", accent: "#F5D77A", headline: "STUDIO", sub: "Фото и видео", layout: "split" },
+  { id: "fly-sale", title: "Распродажа", category: "Листовки", bg: "#D4AF37", fg: "#111111", accent: "#111111", headline: "СКИДКИ −50%", sub: "Только до конца месяца", layout: "center" },
+  { id: "fly-open", title: "Открытие", category: "Листовки", bg: "#111111", fg: "#F5D77A", accent: "#D4AF37", headline: "Мы открылись!", sub: "Ждём вас по адресу ул. Абая, 1", layout: "left" },
+  { id: "fly-menu", title: "Меню кафе", category: "Листовки", bg: "#F7F7F7", fg: "#111111", accent: "#D4AF37", headline: "Меню", sub: "Кофе · Десерты · Завтраки", layout: "split" },
+  { id: "st-round", title: "Круглый логотип", category: "Наклейки", bg: "#F5D77A", fg: "#111111", accent: "#111111", headline: "Спасибо!", sub: "за покупку", layout: "center" },
+  { id: "st-promo", title: "Промо-стикер", category: "Наклейки", bg: "#111111", fg: "#D4AF37", accent: "#ffffff", headline: "HIT", sub: "продаж", layout: "center" },
+  { id: "tee-team", title: "Командная футболка", category: "Футболки", bg: "#242424", fg: "#ffffff", accent: "#D4AF37", headline: "TEAM 2027", sub: "Семей", layout: "center" },
+  { id: "tee-city", title: "Я люблю Семей", category: "Футболки", bg: "#ffffff", fg: "#111111", accent: "#D4AF37", headline: "SEMEY", sub: "city of Abai", layout: "left" },
+  { id: "gr-ny", title: "С Новым годом", category: "Поздравления", bg: "#111111", fg: "#ffffff", accent: "#D4AF37", headline: "С Новым 2027 годом!", sub: "Желаем счастья и успехов", layout: "center" },
+  { id: "gr-nauryz", title: "Наурыз мейрамы", category: "Поздравления", bg: "#F7F7F7", fg: "#111111", accent: "#D4AF37", headline: "Наурыз құтты болсын!", sub: "Әз-Наурыз мерекесімен", layout: "center" },
+];
+
+export const reviews = [
+  { name: "Ержан К.", role: "владелец кофейни", text: "Заказывали визитки и меню — сделали за день, тиснение просто огонь. Теперь только к GoldenPrint." },
+  { name: "Мария С.", role: "маркетолог ТРЦ", text: "Баннеры большого формата печатают быстро и без потери качества. Удобно, что цену видно сразу на сайте." },
+  { name: "Дана Т.", role: "организатор мероприятий", text: "Сделали 120 футболок под конференцию за 2 дня. Отличная коммуникация и аккуратная работа." },
+];
+
+export const faq = [
+  { q: "Как быстро вы печатаете?", a: "Большинство заказов готовы за 1–2 рабочих дня. Срочная печать — в день обращения (+50% к стоимости)." },
+  { q: "В каком формате присылать макет?", a: "PDF, AI, CDR, PSD или PNG/JPG от 300 dpi. Если макета нет — наши дизайнеры сделают его за вас, или соберите его в онлайн-конструкторе." },
+  { q: "Можно ли оплатить по безналу?", a: "Да, работаем с юрлицами и ИП: выставляем счёт, предоставляем закрывающие документы, Kaspi QR и наличные." },
+  { q: "Есть ли доставка?", a: "Доставляем по Семею, отправляем заказы по всему Казахстану через транспортные компании." },
+  { q: "Насколько точен онлайн-калькулятор?", a: "Калькулятор даёт ориентировочную цену. Менеджер подтвердит точную стоимость после проверки макета — обычно в течение 15 минут в рабочее время." },
+];
