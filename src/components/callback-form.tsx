@@ -5,6 +5,7 @@ import { Button } from "./ui/button";
 import { inputClass } from "./ui/field";
 import { getSupabase } from "@/lib/supabase";
 import { site } from "@/lib/site";
+import { basePath } from "@/lib/utils";
 
 export function CallbackForm() {
   const [state, setState] = useState<"idle" | "sending" | "ok" | "error">("idle");
@@ -25,6 +26,14 @@ export function CallbackForm() {
       if (sb) {
         const { error } = await sb.from("orders").insert({ name, phone, service: "Обратный звонок", delivery: "pickup" });
         if (error) throw error;
+      } else if (window.location.hostname.endsWith("netlify.app")) {
+        fd.set("form-name", "callback");
+        const res = await fetch(`${basePath}/__forms.html`, {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: new URLSearchParams(fd as unknown as Record<string, string>).toString(),
+        });
+        if (!res.ok) throw new Error();
       } else {
         const res = await fetch(`https://formsubmit.co/ajax/${site.orderEmail}`, {
           method: "POST",
