@@ -11,8 +11,8 @@ export const portfolio = [
   { title: "Визитки GoldenPrint", image: "vizitki.jpg", kind: "vizitki", tag: "Пример дизайна", text: "Так могут выглядеть ваши визитки: чёрный фон, золото и контакты на обороте." },
   { title: "Флаеры GoldenPrint", image: "listovki.jpg", kind: "listovki", tag: "Пример дизайна", text: "Так могут выглядеть ваши листовки: яркий заголовок, список услуг и контакты." },
   { title: "DTF-печать на плёнке", image: "dtf.jpg", kind: "pechat-na-odezhde", tag: "Печать на одежде", text: "Яркие принты для футболок, худи и кепок на собственном DTF-принтере." },
-  { title: "Блокноты TAU Foundation", image: "bloknoty.jpg", kind: "buklety", tag: "Блокноты", text: "Фирменные блокноты на пружине с брендированной обложкой." },
-  { title: "Блокноты 3D Scan", image: "bloknoty-3d.jpg", kind: "buklety", tag: "Блокноты", text: "Корпоративные блокноты для диагностического центра." },
+  { title: "Баннер GoldenPrint", image: "banner.jpg", kind: "bannery", tag: "Пример дизайна", text: "Так может выглядеть баннер на фасад: крупный заголовок, услуги и телефон, люверсы по краю." },
+  { title: "Блокноты GoldenPrint", image: "bloknoty-gp.jpg", kind: "kalendari", tag: "Пример дизайна", text: "Блокноты на пружине с вашим логотипом: тёмная или светлая обложка, от 1 штуки." },
   { title: "Бейджи для юбилея школы", image: "beydzhi.jpg", kind: "vizitki", tag: "Бейджи", text: "Бейджи с лентами для встречи выпускников." },
   { title: "Переплёт дипломных работ", image: "diplom.jpg", kind: "buklety", tag: "Переплёт", text: "Твёрдый переплёт с тиснением на казахском и русском." },
 ];

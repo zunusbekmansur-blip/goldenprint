@@ -1,0 +1,43 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+/* Макет блокнотов GoldenPrint для сайта. Рендер: Chrome 1200x900 → public/portfolio/bloknoty-gp.jpg */
+@font-face{font-family:I;src:url(file:///usr/share/fonts/opentype/inter/Inter-Regular.otf)}
+@font-face{font-family:I;font-weight:600;src:url(file:///usr/share/fonts/opentype/inter/Inter-SemiBold.otf)}
+@font-face{font-family:I;font-weight:800;src:url(file:///usr/share/fonts/opentype/inter/Inter-ExtraBold.otf)}
+html,body{margin:0}
+.scene{width:1200px;height:900px;position:relative;overflow:hidden;font-family:I;background:radial-gradient(ellipse at 40% 30%,#efe9df,#d9d0c2 60%,#c4b9a8)}
+.scene:before{content:"";position:absolute;inset:0;opacity:.35;background:repeating-linear-gradient(100deg,transparent 0 3px,rgba(120,100,70,.05) 3px 4px)}
+.nb{position:absolute;width:420px;height:580px;border-radius:10px;box-shadow:0 40px 60px -20px rgba(60,40,10,.55),0 10px 18px rgba(60,40,10,.25)}
+.nb .pages{position:absolute;inset:6px -6px -6px 6px;background:#fff;border-radius:10px;z-index:-1;box-shadow:0 2px 0 #eee,0 4px 0 #e5e5e5}
+.spiral{position:absolute;top:22px;bottom:22px;left:16px;width:24px;display:flex;flex-direction:column;justify-content:space-between;z-index:3}
+.spiral i{display:block;width:30px;height:9px;border-radius:6px;border:3px solid #9a9a9a;border-left-color:#ddd;box-sizing:border-box;margin-left:-14px;background:transparent}
+.a{left:180px;top:150px;transform:rotate(-8deg);background:linear-gradient(150deg,#1c1c1c,#0a0a0a);overflow:visible}
+.a .face{position:absolute;inset:0;border-radius:10px;overflow:hidden;background:linear-gradient(150deg,#1c1c1c,#0a0a0a)}
+.a .face:before{content:"";position:absolute;width:520px;height:520px;right:-260px;top:-200px;border-radius:50%;background:radial-gradient(circle,rgba(245,215,122,.35),transparent 60%)}
+.a .ct{position:absolute;left:70px;right:40px;bottom:60px}
+.a .t{color:#fff;font-weight:800;font-size:46px;letter-spacing:-1px;line-height:1}
+.a .t b{background:linear-gradient(100deg,#c9a23a,#f5d77a 50%,#d4af37);-webkit-background-clip:text;color:transparent}
+.a .s{margin-top:14px;color:#d4af37;font-size:15px;letter-spacing:4px;text-transform:uppercase}
+.a .lg{position:absolute;left:70px;top:60px}
+.b{left:600px;top:210px;transform:rotate(7deg);background:#f7f3ea;overflow:visible}
+.b .face{position:absolute;inset:0;border-radius:10px;overflow:hidden;background:#f7f3ea}
+.b .band{position:absolute;left:0;right:0;top:220px;height:120px;background:linear-gradient(90deg,#b8902a,#f5d77a 50%,#d4af37)}
+.b .band span{position:absolute;left:70px;top:36px;font-size:40px;font-weight:800;color:#111;letter-spacing:-1px}
+.b .note{position:absolute;left:70px;bottom:50px;color:#555;font-size:16px;line-height:1.6}
+.b .note b{color:#111}
+.b .mono{position:absolute;left:70px;top:60px;width:70px;height:70px;border-radius:50%;border:2px solid #d4af37;display:grid;place-items:center;color:#b8902a;font-weight:800;font-size:28px}
+.pen{position:absolute;left:180px;top:830px;width:420px;height:16px;border-radius:8px;transform:rotate(-4deg);background:linear-gradient(#f5d77a,#b8902a 60%,#8a6d1c);box-shadow:0 10px 14px rgba(60,40,10,.35)}
+.pen:after{content:"";position:absolute;right:-28px;top:3px;border-left:30px solid #333;border-top:5px solid transparent;border-bottom:5px solid transparent}
+</style></head><body><div class="scene">
+<div class="nb a"><div class="pages"></div><div class="face">
+ <svg class="lg" width="80" height="80" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#000" stroke="#D4AF37" stroke-width="1.5"/><path d="M44 22a14 14 0 1 0 2 14H33v-6h20v4a21 21 0 1 1-4-17z" fill="#D4AF37"/></svg>
+ <div class="ct"><div class="t">Golden<b>Print</b></div><div class="s">Notebook · 2027</div></div></div>
+ <div class="spiral"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+<div class="nb b"><div class="pages"></div><div class="face">
+ <div class="mono">GP</div>
+ <div class="band"><span>Идеи и планы</span></div>
+ <div class="note"><b>Блокнот с вашим логотипом</b><br>обложка · пружина · от 1 штуки</div></div>
+ <div class="spiral"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+<div class="pen"></div>
+</div></body></html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+/* Макет баннера GoldenPrint для сайта. Рендер: Chrome 1200x900 → public/portfolio/banner.jpg */
+@font-face{font-family:I;src:url(file:///usr/share/fonts/opentype/inter/Inter-Regular.otf)}
+@font-face{font-family:I;font-weight:600;src:url(file:///usr/share/fonts/opentype/inter/Inter-SemiBold.otf)}
+@font-face{font-family:I;font-weight:800;src:url(file:///usr/share/fonts/opentype/inter/Inter-ExtraBold.otf)}
+html,body{margin:0}
+.scene{width:1200px;height:900px;position:relative;overflow:hidden;font-family:I;
+ background:linear-gradient(180deg,#8fa3b5 0%,#c9d3db 38%,#d9d4cb 38.2%,#cfc7bb 100%)}
+.wall{position:absolute;left:0;right:0;top:342px;bottom:0;background:repeating-linear-gradient(0deg,#cbc2b4 0 58px,#bfb5a6 58px 60px),#cbc2b4}
+.wall:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 118px,rgba(0,0,0,.06) 118px 120px)}
+.roof{position:absolute;left:0;right:0;top:300px;height:48px;background:linear-gradient(#5b5b5b,#3d3d3d);box-shadow:0 8px 14px rgba(0,0,0,.25)}
+.ground{position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(#7d7a74,#5e5b56)}
+.door{position:absolute;right:90px;bottom:120px;width:150px;height:250px;background:linear-gradient(#2a2f35,#1a1d21);border:6px solid #444;box-sizing:border-box}
+.door:after{content:"";position:absolute;inset:12px;background:linear-gradient(135deg,rgba(255,255,255,.18),transparent 50%)}
+.banner{position:absolute;left:70px;top:395px;width:880px;height:330px;background:#111;box-shadow:0 18px 30px -10px rgba(0,0,0,.55);overflow:hidden}
+.banner:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 20%,rgba(245,215,122,.35),transparent 45%),linear-gradient(115deg,transparent 58%,#d4af37 58%,#f5d77a 72%,#c9a23a 100%)}
+.g{position:absolute;width:12px;height:12px;border-radius:50%;background:#ddd;border:3px solid #888;box-sizing:border-box;z-index:3}
+.c{position:relative;z-index:2;padding:34px 44px}
+.logo{display:flex;align-items:center;gap:14px;color:#fff;font-weight:800;font-size:34px}
+.logo b{color:#d4af37}
+h1{margin:18px 0 0;color:#fff;font-size:58px;line-height:1;font-weight:800;letter-spacing:-1.5px}
+h1 span{color:#f5d77a}
+.svc{margin-top:16px;color:#ddd;font-size:19px;line-height:1.35;font-weight:600;letter-spacing:.3px}
+.phone{position:absolute;right:40px;bottom:34px;z-index:2;text-align:right;color:#111}
+.phone b{display:block;font-size:40px;font-weight:800;letter-spacing:-.5px}
+.phone span{font-size:18px;font-weight:600}
+.shadow{position:absolute;left:70px;top:725px;width:880px;height:20px;background:radial-gradient(ellipse at 50% 0,rgba(0,0,0,.25),transparent 70%)}
+</style></head><body><div class="scene">
+<div class="wall"></div><div class="roof"></div><div class="ground"></div><div class="door"></div>
+<div class="banner">
+ <div class="c">
+  <div class="logo"><svg width="56" height="56" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#000" stroke="#D4AF37" stroke-width="2"/><path d="M44 22a14 14 0 1 0 2 14H33v-6h20v4a21 21 0 1 1-4-17z" fill="#D4AF37"/></svg><span>Golden<b>Print</b></span></div>
+  <h1>Полиграфия<br><span>в Семее</span></h1>
+  <div class="svc">Визитки · Баннеры · Наклейки<br>Футболки · Кружки · Печать</div>
+ </div>
+ <div class="phone"><b>+7 775 703 76 68</b><span>ул. Шакарима, 75/4</span></div>
+</div>
+<div class="shadow"></div>
+<script>
+const b=document.querySelector('.banner').getBoundingClientRect();
+for(const [x,y] of [[0,0],[1,0],[0,1],[1,1],[.5,0],[.5,1],[.25,0],[.75,0],[.25,1],[.75,1]]){const g=document.createElement('div');g.className='g';g.style.left=(b.left+10+(b.width-32)*x)+'px';g.style.top=(b.top+10+(b.height-32)*y)+'px';document.querySelector('.scene').appendChild(g)}
+</script>
+</div></body></html>

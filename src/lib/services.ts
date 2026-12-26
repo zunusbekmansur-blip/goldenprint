@@ -114,7 +114,7 @@ export const services: Service[] = [
   },
   {
     slug: "bannery",
-    photo: "vitrina.jpg",
+    photo: "banner.jpg",
     title: "Баннеры и широкоформат",
     short: "Баннеры, вывески, растяжки, плёнка, холст",
     description:
@@ -215,7 +215,7 @@ export const services: Service[] = [
   },
   {
     slug: "kalendari",
-    photo: "bloknoty.jpg",
+    photo: "bloknoty-gp.jpg",
     title: "Календари и блокноты",
     short: "Квартальные, настенные, настольные домики",
     description:
