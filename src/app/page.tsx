@@ -197,7 +197,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* REVIEWS */}
+      {/* REVIEWS: показываются, только если в content.ts есть настоящие отзывы */}
+      {reviews.length > 0 && (
       <section className="py-20">
         <div className="mx-auto max-w-7xl px-4 md:px-6">
           <SectionTitle kicker="Отзывы" title="Что говорят клиенты" />
@@ -218,6 +219,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+      )}
 
       {/* FAQ */}
       <section className="bg-paper py-20">
