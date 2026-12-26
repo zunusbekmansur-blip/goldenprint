@@ -1,0 +1,57 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+/* Макет флаеров GoldenPrint для сайта. Рендер: Chrome 1200x900 → public/portfolio/listovki.jpg */
+@font-face{font-family:I;src:url(file:///usr/share/fonts/opentype/inter/Inter-Regular.otf)}
+@font-face{font-family:I;font-weight:600;src:url(file:///usr/share/fonts/opentype/inter/Inter-SemiBold.otf)}
+@font-face{font-family:I;font-weight:800;src:url(file:///usr/share/fonts/opentype/inter/Inter-ExtraBold.otf)}
+html,body{margin:0}
+.scene{width:1200px;height:900px;position:relative;overflow:hidden;font-family:I;background:radial-gradient(ellipse at 70% 15%,#3b3b3b,#1b1b1b 55%,#0c0c0c)}
+.glow{position:absolute;width:760px;height:760px;left:-220px;bottom:-320px;border-radius:50%;background:radial-gradient(circle,rgba(212,175,55,.25),transparent 65%)}
+.fl{position:absolute;width:400px;height:566px;border-radius:6px;overflow:hidden;box-shadow:0 45px 70px -25px rgba(0,0,0,.85),0 12px 24px rgba(0,0,0,.45)}
+.a{left:170px;top:190px;transform:rotate(-11deg);background:#f7f3ea}
+.b{left:600px;top:150px;transform:rotate(6deg);background:#111}
+.b .top{height:250px;position:relative;background:radial-gradient(circle at 75% 25%,rgba(245,215,122,.35),transparent 55%),linear-gradient(160deg,#1c1c1c,#0b0b0b)}
+.stripe{position:absolute;left:-40px;right:-40px;height:46px;background:linear-gradient(90deg,#b8902a,#f5d77a 45%,#d4af37);transform:rotate(-8deg)}
+.logo{display:flex;align-items:center;gap:10px;padding:28px 30px 0;color:#fff;font-weight:800;font-size:22px}
+.logo b{color:#d4af37}
+h1{margin:26px 30px 0;color:#fff;font-size:44px;line-height:1.02;font-weight:800;letter-spacing:-1px}
+h1 span{background:linear-gradient(100deg,#c9a23a,#f5d77a 50%,#d4af37);-webkit-background-clip:text;color:transparent}
+.list{padding:34px 30px 0;display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+.it{color:#eee;font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px}
+.it:before{content:"";width:8px;height:8px;border-radius:2px;background:#d4af37;transform:rotate(45deg);flex:none}
+.foot{position:absolute;left:0;right:0;bottom:0;padding:18px 30px;background:linear-gradient(90deg,#d4af37,#f5d77a);color:#111;font-size:15px;font-weight:800;display:flex;justify-content:space-between}
+.foot small{font-weight:600;font-size:13px}
+.a .in{padding:30px}
+.a .tag{display:inline-block;border:1.5px solid #d4af37;color:#8a6d1c;font-size:12px;letter-spacing:3px;padding:5px 10px;border-radius:20px;text-transform:uppercase;font-weight:600}
+.a h2{font-size:38px;line-height:1.05;margin:22px 0 12px;color:#111;font-weight:800;letter-spacing:-1px}
+.a p{color:#555;font-size:15px;line-height:1.5;margin:0}
+.a .steps{margin-top:26px;display:grid;gap:12px}
+.a .st{display:flex;gap:12px;align-items:center;font-size:15px;color:#222;font-weight:600}
+.a .st i{font-style:normal;width:30px;height:30px;border-radius:50%;background:#111;color:#d4af37;display:grid;place-items:center;font-weight:800;font-size:14px;flex:none}
+.a .bottom{position:absolute;bottom:0;left:0;right:0;height:120px;background:#111;color:#fff;padding:20px 30px;box-sizing:border-box;font-size:14px;line-height:1.7}
+.a .bottom b{color:#d4af37}
+</style></head><body><div class="scene"><div class="glow"></div>
+<div class="fl a"><div class="in">
+ <span class="tag">GoldenPrint · Семей</span>
+ <h2>Печатаем быстро и красиво</h2>
+ <p>Принесите идею — подготовим макет и напечатаем тираж в срок.</p>
+ <div class="steps">
+  <div class="st"><i>1</i>Присылаете идею или макет</div>
+  <div class="st"><i>2</i>Согласуем дизайн и цену</div>
+  <div class="st"><i>3</i>Печатаем от 1 дня</div>
+ </div></div>
+ <div class="bottom"><b>+7 775 703 76 68</b> · +7 705 499 13 49<br>ул. Шакарима, 75/4<br>@goldenprint_semey</div>
+</div>
+<div class="fl b">
+ <div class="top"><div class="stripe" style="bottom:-6px"></div>
+  <div class="logo"><svg width="34" height="34" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#000" stroke="#D4AF37" stroke-width="2"/><path d="M44 22a14 14 0 1 0 2 14H33v-6h20v4a21 21 0 1 1-4-17z" fill="#D4AF37"/></svg><span>Golden<b>Print</b></span></div>
+  <h1>Ваши идеи —<br><span>наша печать</span></h1>
+ </div>
+ <div class="list">
+  <div class="it">Визитки</div><div class="it">Листовки, флаеры</div>
+  <div class="it">Наклейки</div><div class="it">Баннеры</div>
+  <div class="it">Футболки</div><div class="it">Кружки</div>
+  <div class="it">Сертификаты</div><div class="it">Переплёт</div>
+ </div>
+ <div class="foot"><span>+7 775 703 76 68</span><small>ул. Шакарима, 75/4</small></div>
+</div>
+</div></body></html>

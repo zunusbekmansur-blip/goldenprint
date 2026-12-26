@@ -9,10 +9,10 @@ export const portfolio = [
   { title: "Меню для кафе", image: "menyu.jpg", kind: "buklety", tag: "Меню", text: "Меню на пружине с плотной обложкой." },
   { title: "Наклейки на бонбоньерки", image: "bonbonerki.jpg", kind: "nakleyki", tag: "Праздники", text: "Именные наклейки для тоя «Қырқынан шығару»." },
   { title: "Визитки GoldenPrint", image: "vizitki.jpg", kind: "vizitki", tag: "Пример дизайна", text: "Так могут выглядеть ваши визитки: чёрный фон, золото и контакты на обороте." },
+  { title: "Флаеры GoldenPrint", image: "listovki.jpg", kind: "listovki", tag: "Пример дизайна", text: "Так могут выглядеть ваши листовки: яркий заголовок, список услуг и контакты." },
   { title: "DTF-печать на плёнке", image: "dtf.jpg", kind: "pechat-na-odezhde", tag: "Печать на одежде", text: "Яркие принты для футболок, худи и кепок на собственном DTF-принтере." },
   { title: "Блокноты TAU Foundation", image: "bloknoty.jpg", kind: "buklety", tag: "Блокноты", text: "Фирменные блокноты на пружине с брендированной обложкой." },
   { title: "Блокноты 3D Scan", image: "bloknoty-3d.jpg", kind: "buklety", tag: "Блокноты", text: "Корпоративные блокноты для диагностического центра." },
-  { title: "Флаеры для автобизнеса", image: "listovki.jpg", kind: "listovki", tag: "Листовки", text: "Большой тираж двусторонних флаеров с QR-кодами." },
   { title: "Бейджи для юбилея школы", image: "beydzhi.jpg", kind: "vizitki", tag: "Бейджи", text: "Бейджи с лентами для встречи выпускников." },
   { title: "Переплёт дипломных работ", image: "diplom.jpg", kind: "buklety", tag: "Переплёт", text: "Твёрдый переплёт с тиснением на казахском и русском." },
 ];
