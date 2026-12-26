@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import type { Service } from "@/lib/services";
+import { minPrice, type Service } from "@/lib/services";
 import { formatKzt } from "@/lib/utils";
 import { ProductArt } from "./product-art";
 import { WorkImage } from "./work-image";
@@ -26,7 +26,7 @@ export function ServiceCard({ s }: { s: Service }) {
         <p className="mt-1.5 flex-1 text-sm text-black/60">{s.short}</p>
         <div className="mt-4 flex items-center justify-between text-sm">
           <span className="font-bold">
-            от {formatKzt(s.base * Math.min(...s.sizes.map((x) => x.k)) * Math.min(...s.materials.map((x) => x.k)))}
+            от {formatKzt(minPrice(s))}
             <span className="font-normal text-black/50"> / {s.unit}</span>
           </span>
           <span className="rounded-full bg-paper px-2.5 py-1 text-xs text-black/60">{s.days}</span>

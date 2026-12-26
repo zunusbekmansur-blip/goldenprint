@@ -38,7 +38,7 @@ export function Header() {
               key={item.href}
               href={item.href}
               className={cn(
-                "rounded-full px-3.5 py-2 text-sm font-medium text-graphite transition hover:bg-paper",
+                "whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium text-graphite transition hover:bg-paper",
                 pathname?.startsWith(item.href) && "bg-paper text-ink",
               )}
             >
@@ -49,11 +49,11 @@ export function Header() {
         <div className="flex items-center gap-2">
           <a
             href={`tel:${site.phoneRaw}`}
-            className="hidden items-center gap-2 text-sm font-semibold md:flex"
+            className="hidden items-center gap-2 whitespace-nowrap text-sm font-semibold md:flex lg:hidden xl:flex"
           >
             <Phone className="size-4 text-gold" /> {site.phone}
           </a>
-          <ButtonLink href="/zakaz/" size="sm" className="hidden sm:inline-flex">
+          <ButtonLink href="/zakaz/" size="sm" className="hidden whitespace-nowrap sm:inline-flex lg:hidden xl:inline-flex">
             Оформить заказ
           </ButtonLink>
           <button

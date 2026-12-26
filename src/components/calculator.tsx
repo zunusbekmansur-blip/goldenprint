@@ -18,11 +18,9 @@ export function Calculator() {
   const s = getService(slug)!;
   const [sizeId, setSizeId] = useState(s.sizes[0].id);
   const [materialId, setMaterialId] = useState(s.materials[0].id);
-  const [qty, setQty] = useState(s.minQty * 2);
+  const [qty, setQty] = useState(s.minQty);
   const [width, setWidth] = useState(3);
   const [height, setHeight] = useState(1);
-  const [doubleSided, setDoubleSided] = useState(false);
-  const [urgent, setUrgent] = useState(false);
   const [design, setDesign] = useState(false);
 
   function pick(next: string) {
@@ -30,21 +28,19 @@ export function Calculator() {
     setSlug(next);
     setSizeId(n.sizes[0].id);
     setMaterialId(n.materials[0].id);
-    setQty(n.mode === "area" ? 1 : n.minQty * 2);
-    setDoubleSided(false);
+    setQty(n.minQty);
+    setDesign(false);
   }
 
   const res = useMemo(
-    () => calculate({ slug, sizeId, materialId, qty, doubleSided, urgent, design, width, height }),
-    [slug, sizeId, materialId, qty, doubleSided, urgent, design, width, height],
+    () => calculate({ slug, sizeId, materialId, qty, design, width, height }),
+    [slug, sizeId, materialId, qty, design, width, height],
   );
 
   const summary = [
     s.title,
     s.mode === "area" ? `${width}×${height} м` : s.sizes.find((x) => x.id === sizeId)?.label,
-    s.materials.find((x) => x.id === materialId)?.label,
-    doubleSided ? "двусторонняя" : null,
-    urgent ? "срочно" : null,
+    s.materials.length > 1 ? s.materials.find((x) => x.id === materialId)?.label : null,
     design ? "нужен дизайн" : null,
   ]
     .filter(Boolean)
@@ -95,24 +91,26 @@ export function Calculator() {
               </Field>
             </>
           ) : (
-            <Field label="2. Формат">
+            <Field label="2. Что печатаем" className={s.materials.length > 1 ? "" : "sm:col-span-2"}>
               <select value={sizeId} onChange={(e) => setSizeId(e.target.value)} className={inputClass}>
                 {s.sizes.map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}
               </select>
             </Field>
           )}
-          <Field label="3. Материал">
-            <select value={materialId} onChange={(e) => setMaterialId(e.target.value)} className={inputClass}>
-              {s.materials.map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}
-            </select>
-          </Field>
-          <Field label={`4. Тираж (мин. ${s.minQty})`} className="sm:col-span-2">
+          {s.materials.length > 1 && (
+            <Field label="3. Материал">
+              <select value={materialId} onChange={(e) => setMaterialId(e.target.value)} className={inputClass}>
+                {s.materials.map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}
+              </select>
+            </Field>
+          )}
+          <Field label={s.mode === "area" ? "Количество" : `Количество, ${s.unit}`} className="sm:col-span-2">
             <div className="flex items-center gap-4">
               <input
                 type="range"
                 min={s.minQty}
-                max={s.mode === "area" ? 20 : Math.max(2000, s.minQty * 20)}
-                step={s.mode === "area" || s.minQty < 10 ? 1 : 10}
+                max={s.mode === "area" ? 20 : s.unit === "шт" ? 1000 : 50}
+                step={1}
                 value={qty}
                 onChange={(e) => setQty(+e.target.value)}
                 className="flex-1 accent-[#D4AF37]"
@@ -124,9 +122,7 @@ export function Calculator() {
 
         <div className="flex flex-wrap gap-3">
           {[
-            s.doubleSidedK ? { v: doubleSided, set: setDoubleSided, l: "Двусторонняя печать" } : null,
-            { v: urgent, set: setUrgent, l: "Срочно (+50%)" },
-            { v: design, set: setDesign, l: "Нужен дизайн (+5 000 ₸)" },
+            s.designPrice ? { v: design, set: setDesign, l: `Нужен дизайн (+${formatKzt(s.designPrice)})` } : null,
           ]
             .filter((x): x is NonNullable<typeof x> => Boolean(x))
             .map((o) => (
@@ -140,14 +136,13 @@ export function Calculator() {
 
       <aside className="h-fit rounded-3xl bg-ink p-7 text-white lg:sticky lg:top-24">
         <CalcIcon className="size-8 text-gold" />
-        <p className="mt-4 text-sm text-white/60">Ориентировочная стоимость</p>
+        <p className="mt-4 text-sm text-white/60">Стоимость по прайсу, от</p>
         <p className="mt-1 text-4xl font-extrabold text-gold" aria-live="polite">{formatKzt(res.total)}</p>
         <p className="mt-2 text-sm text-white/60">
           ≈ {formatKzt(res.unitPrice)} за {s.mode === "area" ? "изделие" : s.unit}
-          {res.discount > 0 && <span className="ml-2 rounded-full bg-gold/20 px-2 py-0.5 text-xs text-gold-light">скидка {res.discount}%</span>}
         </p>
         <p className="mt-4 border-t border-white/10 pt-4 text-sm text-white/70">{summary}</p>
-        <p className="mt-2 text-xs text-white/40">Срок: {urgent ? "в день обращения" : s.days}</p>
+        <p className="mt-2 text-xs text-white/40">Срок: {s.days}. Большие тиражи — расчёт индивидуально</p>
         <Button onClick={order} size="lg" className="mt-6 w-full">
           <Send className="size-4" /> Оформить заказ
         </Button>

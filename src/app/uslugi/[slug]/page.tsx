@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Check, Calculator, Upload } from "lucide-react";
@@ -50,25 +51,25 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
               ))}
               <li className="flex items-center gap-2 text-sm"><Check className="size-4 text-gold" />Срок: {s.days}</li>
             </ul>
-            <h2 className="mt-10 text-xl font-bold">Материалы и цены</h2>
+            <h2 className="mt-10 text-xl font-bold">Цены</h2>
             <div className="mt-4 overflow-hidden rounded-2xl border border-black/10">
               <table className="w-full text-sm">
                 <thead className="bg-paper text-left">
-                  <tr><th className="p-3">Материал</th><th className="p-3 text-right">Цена от</th></tr>
+                  <tr><th className="p-3">{s.mode === "area" ? "Материал" : "Изделие"}</th><th className="p-3 text-right">Цена</th></tr>
                 </thead>
                 <tbody>
-                  {s.materials.map((m) => (
+                  {(s.mode === "area" ? s.materials : s.sizes).map((m) => (
                     <tr key={m.id} className="border-t border-black/5">
                       <td className="p-3">{m.label}</td>
-                      <td className="p-3 text-right font-semibold">
-                        {formatKzt(s.base * m.k * Math.min(...s.sizes.map((x) => x.k)))} / {s.unit}
-                      </td>
+                      <td className="p-3 text-right font-semibold">от {formatKzt(s.base * m.k)} / {s.unit}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
-            <p className="mt-2 text-xs text-black/50">Скидки за тираж до 40%. Минимальный заказ: {s.minQty} {s.unit}.</p>
+            <p className="mt-2 text-xs text-black/50">
+              Большие тиражи рассчитываются индивидуально. <Link href="/ceny/" className="underline">Весь прайс-лист</Link>
+            </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <ButtonLink href={`/kalkulyator/?service=${s.slug}`} size="lg"><Calculator className="size-5" />Рассчитать</ButtonLink>
               <ButtonLink href={`/zakaz/?service=${encodeURIComponent(s.title)}`} size="lg" variant="dark"><Upload className="size-5" />Заказать</ButtonLink>

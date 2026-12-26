@@ -25,6 +25,7 @@ export const site = {
 
 export const nav = [
   { href: "/uslugi/", label: "Услуги" },
+  { href: "/ceny/", label: "Цены" },
   { href: "/kalkulyator/", label: "Калькулятор" },
   { href: "/dizainy/", label: "Готовые дизайны" },
   { href: "/konstruktor/", label: "Конструктор" },
