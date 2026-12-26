@@ -66,9 +66,9 @@ export default function Home() {
             <div className="grid grid-cols-2 gap-4">
               {[
                 ["vizitki.jpg", "Визитки GoldenPrint"],
-                ["dtf.jpg", "DTF-печать принта"],
-                ["kruzhki.jpg", "Кружки с печатью"],
-                ["lenty.jpg", "Ленты выпускников"],
+                ["futbolki-semya.jpg", "Семейные футболки 2027"],
+                ["kruzhka-hameleon.jpg", "Кружка-хамелеон"],
+                ["meshochki.jpg", "Новогодние мешочки"],
               ].map(([photo, alt], i) => (
                 <div
                   key={photo}

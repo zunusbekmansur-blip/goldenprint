@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
-      <PageHero title="Портфолио" text="Реальные заказы наших клиентов: визитки, мерч, кружки, блокноты, наклейки, ленты и переплёт. Больше работ — в Instagram @goldenprint_semey." crumbs={[{ href: "/portfolio/", label: "Портфолио" }]} />
+      <PageHero title="Портфолио" text="Реальные заказы наших клиентов: футболки, кружки, подарки, наклейки, сертификаты, меню, блокноты и переплёт. Больше работ — в Instagram @goldenprint_semey." crumbs={[{ href: "/portfolio/", label: "Портфолио" }]} />
       <section className="bg-paper py-12">
         <div className="mx-auto grid max-w-7xl gap-6 px-4 sm:grid-cols-2 md:px-6 lg:grid-cols-4">
           {portfolio.map((p) => (

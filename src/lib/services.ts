@@ -88,7 +88,7 @@ export const services: Service[] = [
   },
   {
     slug: "buklety",
-    photo: "bloknoty-3d.jpg",
+    photo: "menyu.jpg",
     title: "Буклеты, блокноты, каталоги",
     short: "Буклеты, брошюры, фирменные блокноты на пружине",
     description:
@@ -137,7 +137,7 @@ export const services: Service[] = [
   },
   {
     slug: "nakleyki",
-    photo: "nakleyki.jpg",
+    photo: "stikerpak.jpg",
     title: "Наклейки и стикеры",
     short: "Стикеры с плоттерной резкой, этикетки, стикерпаки",
     description:
@@ -164,7 +164,7 @@ export const services: Service[] = [
   },
   {
     slug: "pechat-na-odezhde",
-    photo: "dtf.jpg",
+    photo: "futbolki-semya.jpg",
     title: "Печать на одежде",
     short: "Футболки с принтом от 3 500 ₸, печать на вашей одежде от 2 000 ₸",
     description:
@@ -191,9 +191,9 @@ export const services: Service[] = [
   },
   {
     slug: "suveniry",
-    photo: "kruzhki.jpg",
+    photo: "kruzhka-hameleon.jpg",
     title: "Кружки и сувениры",
-    short: "Кружки, ручки, блокноты, магниты с логотипом",
+    short: "Кружки, кружки-хамелеоны, именные мешочки, магниты",
     description:
       "Сублимационная печать на кружках, нанесение логотипа на ручки, блокноты, магниты и брелоки. Подарочная упаковка.",
     icon: "Coffee",
@@ -205,6 +205,7 @@ export const services: Service[] = [
     materials: [
       { id: "mug", label: "Кружка белая", k: 1 },
       { id: "mugc", label: "Кружка хамелеон", k: 1.6 },
+      { id: "bag", label: "Новогодний мешочек с именем", k: 0.2 },
       { id: "magnet", label: "Магнит", k: 0.3 },
       { id: "pen", label: "Ручка с логотипом", k: 0.15 },
     ],
